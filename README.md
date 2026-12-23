@@ -22,7 +22,7 @@ The repository includes `netlify.toml` for Netlify deployment.
 4. Add your production domain in Netlify.
 5. In Netlify **Forms**, enable notifications and select `shabanindekupe@gmail.com` under **Project notifications**.
 
-The inquiry form uses Netlify Forms, stores submissions in Netlify, and redirects to `thanks.html` after a successful submission.
+On a deployed Netlify site, the inquiry form uses Netlify Forms, stores submissions in Netlify, and redirects to `thanks.html` after a successful submission. When opened from a local file or local preview server, it instead prepares the inquiry in the visitor's email app because Netlify Forms cannot receive local submissions.
 
 ## Before launch
 
