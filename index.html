@@ -842,7 +842,31 @@
       languageButton.textContent = currentLanguage === "en" ? "SW" : "EN";
     });
 
-    inquiryForm.addEventListener("submit", () => {
+    function isLocalPreview() {
+      return location.protocol === "file:" ||
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1";
+    }
+
+    function buildInquiryMailto(formData) {
+      const subject = currentLanguage === "en" ? "Project inquiry" : "Ombi la mradi";
+      const body = currentLanguage === "en"
+        ? `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\nService: ${formData.get("service")}\n\nProject details:\n${formData.get("message")}`
+        : `Jina: ${formData.get("name")}\nBarua pepe: ${formData.get("email")}\nHuduma: ${formData.get("service")}\n\nMaelezo ya mradi:\n${formData.get("message")}`;
+      const params = new URLSearchParams({ subject, body });
+      return `mailto:shabanindekupe@gmail.com?${params.toString()}`;
+    }
+
+    inquiryForm.addEventListener("submit", (event) => {
+      if (isLocalPreview()) {
+        event.preventDefault();
+        inquiryStatus.textContent = currentLanguage === "en"
+          ? "Your email app will open with the inquiry ready to review and send."
+          : "Programu yako ya barua pepe itafunguka na ombi tayari kukaguliwa na kutumwa.";
+        window.location.href = buildInquiryMailto(new FormData(inquiryForm));
+        return;
+      }
+
       inquiryStatus.textContent = currentLanguage === "en"
         ? "Sending your inquiry securely..."
         : "Inatuma ombi lako kwa usalama...";
