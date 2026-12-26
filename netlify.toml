@@ -1,6 +1,10 @@
 [build]
   publish = "."
 
+[build.environment]
+  # This recipient is also intentionally displayed as the public contact email.
+  SECRETS_SCAN_OMIT_KEYS = "ALERT_EMAIL_TO"
+
 [[headers]]
   for = "/*"
   [headers.values]

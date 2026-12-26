@@ -46,6 +46,8 @@ The Netlify Functions in `netlify/functions/` provide email alerts for Instagram
 | `ALERT_EMAIL_FROM` | Verified sender, for example `SBTECH SOLUTION <alerts@your-verified-domain>` |
 | `ALERT_EMAIL_TO` | Email address where you want alerts |
 
+`ALERT_EMAIL_TO` is also displayed as the public contact address on this site, so `netlify.toml` excludes only that variable from Netlify's secret scan. Other credentials remain subject to secret scanning; do not add them to public page content.
+
 `META_GRAPH_API_VERSION` is optional (defaults to `v27.0`), as is `DAILY_DIGEST_UTC_HOUR` (defaults to `6`, or 09:00 East Africa Time). Keep the Meta access token current: Meta long-lived tokens expire and must be rotated according to Meta’s current token guidance. After setting or changing environment variables, redeploy the site.
 
 The scheduled function runs hourly. It establishes a baseline on its first successful run, then checks the latest 50 media items for new posts and sends the insights digest once daily at the configured UTC hour. The digest includes follower count and metrics for up to five recent eligible posts. Webhook alerts require the Meta app to be configured and subscribed to the connected account. Check Netlify function logs and Meta’s webhook test tool when diagnosing setup. WhatsApp alerts are not implemented; email is the current notification channel.
