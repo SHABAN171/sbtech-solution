@@ -74,6 +74,7 @@ To request indexing, verify the site in [Google Search Console](https://search.g
 - Personal technology profile with English and Kiswahili content.
 - Professional services, technology insights, and clearly labeled future project ideas.
 - Direct WhatsApp contact with English and Kiswahili prefilled messages.
+- Dark and light appearance themes with the visitor's preference saved in their browser.
 - Bilingual support panel with an external link to SBTECH SOLUTION AI in ChatGPT.
 - Five selected GitHub project cards with direct repository links and technology labels.
 - Profile links and the bilingual support panel.
