@@ -25,6 +25,12 @@ Contact is handled directly through WhatsApp. The contact button opens a chat wi
 
 The floating support panel links to the SBTECH SOLUTION AI assistant in ChatGPT, website guides, WhatsApp, and phone support. The AI assistant opens on ChatGPT rather than running inside this website; visitors may need to sign in to ChatGPT.
 
+## Search engine indexing
+
+The public site URL is `https://sbtechsolution.netlify.app/`. The page includes a canonical URL and Person structured data; `robots.txt` allows crawling and points to `sitemap.xml`.
+
+To request indexing, verify the site in [Google Search Console](https://search.google.com/search-console/about) and submit `https://sbtechsolution.netlify.app/sitemap.xml` under **Sitemaps**. You can also add the site to [Bing Webmaster Tools](https://www.bing.com/webmasters/about) and submit the same sitemap. These steps request discovery but do not guarantee indexing or a particular search ranking; indexing can take time.
+
 ## Before launch
 
 - Confirm Instagram, WhatsApp, phone, and GitHub links before publishing.
