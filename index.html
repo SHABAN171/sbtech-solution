@@ -336,9 +336,9 @@
     .contact-actions p { font-size: .73rem; }
     .support-launcher {
       position: fixed;
-      z-index: 60;
-      right: 24px;
-      bottom: 24px;
+      z-index: 2147483000;
+      left: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
       display: inline-flex;
       min-height: 54px;
       align-items: center;
@@ -359,9 +359,9 @@
     .support-launcher-icon { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: rgba(5, 33, 44, .12); font-size: 1rem; }
     .support-panel {
       position: fixed;
-      z-index: 61;
-      right: 24px;
-      bottom: 91px;
+      z-index: 2147483001;
+      left: 24px;
+      bottom: calc(91px + env(safe-area-inset-bottom, 0px));
       display: flex;
       width: min(392px, calc(100vw - 28px));
       height: min(630px, calc(100dvh - 112px));
@@ -470,8 +470,8 @@
       .platform-panel { gap: 25px; padding: 27px; }
       .contact { padding: 5px 0 65px; }
       .contact-panel { align-items: flex-start; flex-direction: column; gap: 25px; padding: 28px; }
-      .support-launcher { right: 14px; bottom: 14px; }
-      .support-panel { right: 14px; bottom: 82px; height: min(630px, calc(100dvh - 98px)); }
+      .support-launcher { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+      .support-panel { left: 14px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); height: min(630px, calc(100dvh - 98px)); }
       .footer-main { flex-direction: column; }
       .footer-links { gap: 13px 19px; }
     }
