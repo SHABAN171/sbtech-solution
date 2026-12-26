@@ -1,6 +1,6 @@
 # SBTECH SOLUTION
 
-A responsive, bilingual personal technology brand website for Shabani Hussein Ndekupe, presented under the name SBTECH SOLUTION. The site is built with plain HTML, CSS, and JavaScript and does not require a build step or package installation.
+A responsive, bilingual personal technology brand website for Shabani Hussein Ndekupe, presented under the name SBTECH SOLUTION. The website itself is built with plain HTML, CSS, and JavaScript. The optional Instagram monitor uses Netlify Functions and the dependency listed in `package.json`.
 
 ## Preview locally
 
@@ -25,6 +25,38 @@ Contact is handled directly through WhatsApp. The contact button opens a chat wi
 
 The floating support panel links to the SBTECH SOLUTION AI assistant in ChatGPT, website guides, WhatsApp, and phone support. The AI assistant opens on ChatGPT rather than running inside this website; visitors may need to sign in to ChatGPT.
 
+## Instagram monitoring
+
+The Netlify Functions in `netlify/functions/` provide email alerts for Instagram comments, supported mention notifications, and direct messages; hourly new-post checks; and a daily insights email. Alerts omit comment and message contents. New-post and insights checks start after the first scheduled run establishes a baseline. This integration is not active until the Meta and Netlify configuration below is complete.
+
+### Configure the integrations
+
+1. Use an Instagram Business account and create/configure a Meta developer app for the Instagram API with Instagram Login. Connect the account and grant `instagram_business_basic`, `instagram_business_manage_comments`, `instagram_business_manage_messages`, and `instagram_business_manage_insights` as needed. Meta’s setup can change; follow its [Instagram API with Instagram Login guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login).
+2. In the Meta app’s Webhooks settings, configure this callback URL after deploying the site: `https://sbtechsolution.netlify.app/.netlify/functions/instagram-webhook`. Enter the same random verification token that you will configure as `INSTAGRAM_WEBHOOK_VERIFY_TOKEN`. Subscribe to the `comments` and `messages` fields; comments notifications include supported mention events according to Meta’s webhook field documentation. Then subscribe the connected Instagram account to those fields using Meta’s documented `/{ig-user-id}/subscribed_apps` API operation (`subscribed_fields=comments,messages`). Both the app-level webhook subscription and account-level subscription are needed.
+3. Create a [Resend](https://resend.com/) account, verify a sender address, and create an API key. The sender must be permitted by that Resend account.
+4. In Netlify, set the following under **Site configuration → Environment variables**. Do not put access tokens, app secrets, or the verification token in source files or commit them.
+
+| Variable | Value |
+| --- | --- |
+| `INSTAGRAM_ACCESS_TOKEN` | Long-lived token granted to the connected Instagram account |
+| `INSTAGRAM_USER_ID` | Numeric Instagram professional-account ID |
+| `INSTAGRAM_WEBHOOK_VERIFY_TOKEN` | Random private string used only for the webhook verification handshake |
+| `META_APP_SECRET` | App secret from the Meta developer app; used to verify webhook signatures |
+| `RESEND_API_KEY` | Resend API key |
+| `ALERT_EMAIL_FROM` | Verified sender, for example `SBTECH SOLUTION <alerts@your-verified-domain>` |
+| `ALERT_EMAIL_TO` | Email address where you want alerts |
+
+`META_GRAPH_API_VERSION` is optional (defaults to `v27.0`), as is `DAILY_DIGEST_UTC_HOUR` (defaults to `6`, or 09:00 East Africa Time). Keep the Meta access token current: Meta long-lived tokens expire and must be rotated according to Meta’s current token guidance. After setting or changing environment variables, redeploy the site.
+
+The scheduled function runs hourly. It establishes a baseline on its first successful run, then checks the latest 50 media items for new posts and sends the insights digest once daily at the configured UTC hour. The digest includes follower count and metrics for up to five recent eligible posts. Webhook alerts require the Meta app to be configured and subscribed to the connected account. Check Netlify function logs and Meta’s webhook test tool when diagnosing setup. WhatsApp alerts are not implemented; email is the current notification channel.
+
+### Run the focused tests
+
+```powershell
+npm install
+npm test
+```
+
 ## Search engine indexing
 
 The public site URL is `https://sbtechsolution.netlify.app/`. The page includes a canonical URL and Person structured data; `robots.txt` allows crawling and points to `sitemap.xml`.
@@ -47,7 +79,7 @@ To request indexing, verify the site in [Google Search Console](https://search.g
 - Profile links and the bilingual support panel.
 - Search metadata, Person structured data, and an SVG favicon.
 
-The site represents an individual expert's personal brand; it is not a company website. Contact messages are sent by the visitor through WhatsApp and are not submitted to or stored by this website. User accounts, an administration dashboard, payments, and custom data workflows are not included and require additional backend services.
+The site represents an individual expert's personal brand; it is not a company website. Contact messages are sent by the visitor through WhatsApp and are not submitted to or stored by this website. User accounts, an administration dashboard, and payments are not included and require additional backend services. The optional Instagram monitor is a separate serverless workflow and only operates after its integrations are configured.
 
 ## Bilingual content
 
