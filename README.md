@@ -19,14 +19,14 @@ The repository includes `netlify.toml` for Netlify deployment.
 1. Push the repository to GitHub.
 2. In Netlify, choose **Add new project** and import the repository.
 3. Keep the publish directory as `.` and do not add a build command.
-4. Add your production domain in Netlify.
-5. In Netlify **Forms**, enable notifications and select `shabanindekupe@gmail.com` under **Project notifications**.
+4. Add your production domain in Netlify if you have one.
 
-On a deployed Netlify site, the inquiry form uses Netlify Forms, stores submissions in Netlify, and redirects to `thanks.html` after a successful submission. When opened from a local file or local preview server, it instead prepares the inquiry in the visitor's email app because Netlify Forms cannot receive local submissions.
+Contact is handled directly through WhatsApp. The contact button opens a chat with `+255 696 533 328` and prepares a message in the currently selected language; the visitor reviews and sends it in WhatsApp. This works from both a local preview and the deployed site.
+
+The floating support panel links to the SBTECH SOLUTION AI assistant in ChatGPT, website guides, WhatsApp, and phone support. The AI assistant opens on ChatGPT rather than running inside this website; visitors may need to sign in to ChatGPT.
 
 ## Before launch
 
-- Configure Netlify email notifications for `shabanindekupe@gmail.com` to receive submissions.
 - Confirm Instagram, WhatsApp, phone, and GitHub links before publishing.
 - Add the production domain and a share-image URL to the Open Graph metadata when those are available.
 - The roadmap is aspirational. Its entries are explicitly presented as future directions, not live features.
@@ -35,11 +35,13 @@ On a deployed Netlify site, the inquiry form uses Netlify Forms, stores submissi
 
 - Personal technology profile with English and Kiswahili content.
 - Professional services, technology insights, and clearly labeled future project ideas.
-- Netlify inquiry form with honeypot spam protection and submission confirmation page.
-- Project portfolio cards and profile/contact links.
+- Direct WhatsApp contact with English and Kiswahili prefilled messages.
+- Bilingual support panel with an external link to SBTECH SOLUTION AI in ChatGPT.
+- Five selected GitHub project cards with direct repository links and technology labels.
+- Profile links and the bilingual support panel.
 - Search metadata, Person structured data, and an SVG favicon.
 
-The site represents an individual expert's personal brand; it is not a company website. Netlify Forms provides inquiry storage and optional email notifications. User accounts, an administration dashboard, payments, and custom data workflows are not included and require additional backend services.
+The site represents an individual expert's personal brand; it is not a company website. Contact messages are sent by the visitor through WhatsApp and are not submitted to or stored by this website. User accounts, an administration dashboard, payments, and custom data workflows are not included and require additional backend services.
 
 ## Bilingual content
 
