@@ -45,7 +45,13 @@ async function getMediaInsights(media, accessToken, apiVersion, fetcher) {
   ]));
 }
 
-export async function runInstagramMonitor({ env = process.env, store, fetcher = fetch, sendEmail = sendAlertEmail }) {
+export async function runInstagramMonitor({
+  env = process.env,
+  store,
+  fetcher = fetch,
+  sendEmail = sendAlertEmail,
+  clock = () => new Date(),
+}) {
   const required = ["INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_USER_ID"];
   const missing = required.filter((name) => !env[name]);
   if (missing.length) throw new Error(`Missing Instagram configuration: ${missing.join(", ")}`);
@@ -92,12 +98,15 @@ export async function runInstagramMonitor({ env = process.env, store, fetcher = 
     });
   }
 
-  const now = new Date();
+  const now = clock();
   const utcDate = now.toISOString().slice(0, 10);
   const digestHour = Number(env.DAILY_DIGEST_UTC_HOUR || 6);
+  if (!Number.isInteger(digestHour) || digestHour < 0 || digestHour > 23) {
+    throw new Error("DAILY_DIGEST_UTC_HOUR must be an integer from 0 to 23.");
+  }
   const lastDigestDate = await store.get("last-digest-date", { type: "text" });
 
-  if (now.getUTCHours() === digestHour && lastDigestDate !== utcDate) {
+  if (now.getUTCHours() >= digestHour && lastDigestDate !== utcDate) {
     await sendEmail({
       subject: "SBTECH SOLUTION Instagram daily insights",
       text: formatInsightsEmail({

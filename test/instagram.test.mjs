@@ -76,6 +76,7 @@ test("alerts once for a newly published post and does not alert for it again", a
     store,
     fetcher,
     sendEmail: async (email) => alerts.push(email),
+    clock: () => new Date("2026-12-29T05:30:00.000Z"),
   };
 
   await runInstagramMonitor(options);
@@ -88,6 +89,68 @@ test("alerts once for a newly published post and does not alert for it again", a
 
   assert.equal(alerts.length, 1);
   assert.match(alerts[0].text, /https:\/\/instagram\.com\/p\/new\//);
+});
+
+test("sends the daily digest after its UTC hour even if an earlier scheduled run was delayed", async () => {
+  const values = new Map([
+    ["poll-snapshot", { mediaIds: ["media-1"] }],
+  ]);
+  const store = {
+    async get(key, options) {
+      const value = values.get(key);
+      return options?.type === "text" && value !== undefined ? String(value) : value;
+    },
+    async set(key, value) {
+      values.set(key, value);
+    },
+    async setJSON(key, value) {
+      values.set(key, value);
+    },
+  };
+  const alerts = [];
+  const options = {
+    env: { INSTAGRAM_ACCESS_TOKEN: "token", INSTAGRAM_USER_ID: "account-1" },
+    store,
+    fetcher: async (input) => {
+      const url = new URL(input);
+      if (url.pathname.endsWith("/media")) return response({ data: [] });
+      return response({ user_id: "account-1", username: "sbtech.solution", followers_count: 10 });
+    },
+    sendEmail: async (email) => alerts.push(email),
+    clock: () => new Date("2026-12-29T08:17:00.000Z"),
+  };
+
+  await runInstagramMonitor(options);
+  await runInstagramMonitor(options);
+
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].subject, "SBTECH SOLUTION Instagram daily insights");
+  assert.equal(values.get("last-digest-date"), "2026-12-29");
+});
+
+test("rejects an invalid daily digest hour", async () => {
+  const store = {
+    async get() { return { mediaIds: [] }; },
+    async set() {},
+    async setJSON() {},
+  };
+  const fetcher = async (input) => {
+    const url = new URL(input);
+    return url.pathname.endsWith("/media") ? response({ data: [] }) : response({ username: "sbtech.solution" });
+  };
+
+  await assert.rejects(
+    runInstagramMonitor({
+      env: {
+        INSTAGRAM_ACCESS_TOKEN: "token",
+        INSTAGRAM_USER_ID: "account-1",
+        DAILY_DIGEST_UTC_HOUR: "24",
+      },
+      store,
+      fetcher,
+    }),
+    /DAILY_DIGEST_UTC_HOUR must be an integer from 0 to 23/,
+  );
 });
 
 function response(payload) {
