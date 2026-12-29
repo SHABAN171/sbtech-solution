@@ -33,6 +33,7 @@ test("normalizes relevant events only for the configured account without includi
         ],
         messaging: [
           { sender: { id: "person-3" }, message: { mid: "message-1", text: "private DM" } },
+          { sender: { id: "person-4" }, message: { mid: "self-test-1", text: "test message", is_self: true } },
           { sender: { id: "account-1" }, message: { mid: "echo-1", is_echo: true, text: "outgoing DM" } },
         ],
       },

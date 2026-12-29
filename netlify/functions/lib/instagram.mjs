@@ -52,7 +52,7 @@ export function extractInstagramEvents(payload, instagramUserId) {
 
     for (const messageEvent of entry.messaging || []) {
       const message = messageEvent.message;
-      if (!message || message.is_echo || String(messageEvent.sender?.id || "") === String(entry.id)) continue;
+      if (!message || message.is_echo || message.is_self || String(messageEvent.sender?.id || "") === String(entry.id)) continue;
 
       events.push({
         id: stableEventId("message", message.mid, messageEvent),
